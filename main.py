@@ -1,4 +1,4 @@
-import pygame
+import pygame  # pyright: ignore[reportMissingImports]
 
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from logger import log_state
@@ -19,7 +19,6 @@ def main():
         log_state()
         screen.fill("black")
         pygame.display.flip()
-
         clock.tick(60)
         dt = clock.get_time() / 1000
 
