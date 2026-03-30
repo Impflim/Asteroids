@@ -1,6 +1,6 @@
 import pygame  # pyright: ignore[reportMissingImports]
 
-from constants import LINE_WIDTH, PLAYER_RADIUS, SCREEN_HEIGHT, SCREEN_WIDTH
+from constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from logger import log_state
 from player import Player
 
@@ -19,6 +19,7 @@ def main():
             if event.type == pygame.QUIT:
                 return
         log_state()
+        player.update(dt)
         screen.fill("black")
         player.draw(screen)
         pygame.display.flip()
