@@ -1,9 +1,11 @@
+import sys
+
 import pygame  # pyright: ignore[reportMissingImports]
 
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH
-from logger import log_state
+from logger import log_event, log_state
 from player import Player
 
 
@@ -32,6 +34,11 @@ def main():
         screen.fill("black")
         for i in drawable:
             i.draw(screen)
+        for asteroid in asteroids:
+            if asteroid.collides_with(player):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
         pygame.display.flip()
         clock.tick(60)
         dt = clock.get_time() / 1000  # noqa: F841
